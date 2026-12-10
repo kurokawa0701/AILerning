@@ -210,7 +210,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 
 /* roadmap infographic */
 .gantt-scroll{margin-top:28px}
-.gantt{display:grid;grid-template-columns:repeat(40,minmax(0,1fr))}
+.gantt{display:grid;grid-template-columns:repeat(37,minmax(0,1fr))}
 .seg{grid-row:1;height:44px;color:#fff;padding:0 10px;display:flex;align-items:center;line-height:1;font-weight:700;border-right:2px solid var(--bg);min-width:0;overflow:hidden}
 .seg b{font-family:var(--num);font-size:16px}
 .seg:first-of-type{border-radius:6px 0 0 6px}
