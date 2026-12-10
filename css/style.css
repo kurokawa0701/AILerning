@@ -169,7 +169,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 
 /* 3つの特徴（営業資産の帯の続き） */
 .feat-h{margin-top:56px;font-size:15px;letter-spacing:.06em;color:var(--teal)}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;border-top:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border-top:1px solid var(--line)}
 .feat div{padding:24px 24px 8px 0;position:relative}
 .feat div+div{padding-left:24px;border-left:1px solid var(--line)}
 .feat .big{font-family:var(--num);font-weight:700;font-size:44px;line-height:1;color:var(--teal);opacity:.7;display:block}
@@ -187,6 +187,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .lv b{font-family:var(--num);font-size:16px}
 .lv .dur{flex-basis:100%;font-size:12px;color:var(--muted);white-space:nowrap}
 .lv .dur .num{font-family:var(--num);font-size:16px;margin-right:1px}
+.lv-note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+.lv-note a{margin-left:6px;font-weight:700;color:var(--teal);text-underline-offset:3px;white-space:nowrap}
 .lv .lv1{border-top-color:var(--l1)}.lv .lv2{border-top-color:var(--l2)}.lv .lv3{border-top-color:var(--l3)}.lv .lv4{border-top-color:var(--l4)}
 .arch{grid-column:1/-1;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 32px 32px}
 .arch figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:20px}
