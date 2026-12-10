@@ -64,7 +64,7 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycby_fce2Ifn4CFkmFK7caq3Fv
     const a=e.target.closest('[data-cta]');
     if(!a)return;
     e.preventDefault();open(a.dataset.cta);
-    if(a.dataset.msg&&form.elements.message)form.elements.message.value=a.dataset.msg; // 料金・助成金のボタンは相談内容を入れておく
+    if(a.dataset.cat&&form.elements.category)form.elements.category.value=a.dataset.cat; // 料金・助成金などのボタンは、ご相談の種類を選んでおく
     // どこのボタンから開いたか（ヘッダー・ヒーロー・中間CTA・料金・最後のCTA）
     const where=a.closest('header,section,aside');
     track('cta_click',{cta_type:a.dataset.cta,cta_location:where?(where.id||where.classList[0]||where.tagName.toLowerCase()):'other'});
@@ -92,6 +92,9 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycby_fce2Ifn4CFkmFK7caq3Fv
     const type=form.elements.type.value;
     const data=new URLSearchParams(new FormData(form));
     data.set('page',location.href);
+    // ご相談の種類は、スプレッドシートの列を増やさずに「ご相談内容」の先頭に入れて送る
+    const cat=data.get('category');
+    if(cat){const msg=(data.get('message')||'').trim();data.set('message','【'+cat+'】'+(msg?'\n'+msg:''));}
     if(form.elements.website.value){showDone(type);return;} // スパム対策（人には見えない欄）
     if(!ENDPOINT){fail('送信先が設定されていません（js/main.js の ENDPOINT）。');return;}
     submit.disabled=true;submit.textContent='送信中…';
