@@ -320,6 +320,18 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .term{padding-left:40px;border-left:1px solid var(--line)}
 .term b{font-family:var(--display);font-size:24px;display:block}
 .term span{color:var(--muted);font-size:13px}
+.lvtable{grid-column:1/-1;min-width:0}
+.lvtable h3{font-size:16px}
+.lvtable table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.lvtable th,.lvtable td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.lvtable thead th{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg)}
+.lvtable tbody th{font-family:var(--num);font-size:16px;border-left:4px solid}
+.lvtable .lv1 th{border-left-color:var(--l1)}.lvtable .lv2 th{border-left-color:var(--l2)}.lvtable .lv3 th{border-left-color:var(--l3)}.lvtable .lv4 th{border-left-color:var(--l4)}
+.lvtable td:nth-child(2){font-weight:700}
+.lvtable .num{font-family:var(--num);font-size:16px;font-weight:600;margin-right:1px}
+.lvtable .pr{white-space:nowrap;text-align:right}.lvtable thead th:last-child{text-align:right}
+.lvtable .pr .num{font-size:20px;color:var(--teal)}
+.lvtable-note{margin-top:10px;font-size:13px;color:var(--muted)}
 .pnote{grid-column:1/-1;margin:0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .pbox .ctas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
@@ -410,6 +422,16 @@ body:has(.modal[open]){overflow:hidden}
   .feat div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .pbox{grid-template-columns:1fr}
   .term{padding-left:0;border-left:0}
+  .lvtable thead{display:none}
+  .lvtable table,.lvtable tbody,.lvtable tr,.lvtable th,.lvtable td{display:block}
+  .lvtable tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:12px 0 12px 12px;border-bottom:1px solid var(--line);border-left:4px solid}
+  .lvtable .lv1{border-left-color:var(--l1)}.lvtable .lv2{border-left-color:var(--l2)}.lvtable .lv3{border-left-color:var(--l3)}.lvtable .lv4{border-left-color:var(--l4)}
+  .lvtable tbody th{border:0;padding:0;grid-row:span 2}
+  .lvtable td{border:0;padding:0}
+  .lvtable td:nth-child(3){grid-column:2;font-size:13px;color:var(--muted)}
+  .lvtable td:nth-child(3)::before{content:"成果物：";}
+  .lvtable td:nth-child(4){grid-column:3;grid-row:2;text-align:right;font-size:12px;color:var(--muted)}
+  .lvtable .pr{grid-column:3;grid-row:1}
   .flow{grid-template-columns:1fr}
   .flow .tag{width:96px}
   .steps{display:flex;flex-wrap:wrap}
