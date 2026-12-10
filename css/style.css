@@ -292,6 +292,18 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .support th{text-align:left;font-weight:700;padding:12px 16px;background:var(--teal-soft);color:var(--teal);width:7.5em;white-space:nowrap;border-bottom:1px solid var(--surface)}
 .support td{padding:12px 16px;border-bottom:1px solid var(--line)}
 /* 写真は右の列いっぱい（左の文章の高さに合わせて切り抜く） */
+.day{margin-top:36px}
+.day h3{font-size:17px}
+.day-list{list-style:none;margin:14px 0 0;padding:0}
+.day-list li{position:relative;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 16px;padding:10px 0 10px 22px;font-size:14px}
+.day-list li::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--line)}
+.day-list li::after{content:"";position:absolute;left:0;top:17px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.day-list li:first-child::before{top:17px}.day-list li:last-child::before{bottom:auto;height:17px}
+.day-list time{grid-row:span 2;color:var(--teal);font-weight:600;white-space:nowrap}
+.day-list b{font-family:var(--display)}
+.day-list span{color:var(--muted);font-size:13px}
+.day-list .rest::after{background:var(--surface);border:2px solid var(--line)}
+.day-list .rest time,.day-list .rest b{color:var(--muted);font-weight:500}
 .support-photo{margin:0;min-height:320px}
 .support-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:40% center;border-radius:var(--r-lg)}
 
@@ -303,15 +315,10 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .amount .num{font-size:clamp(64px,9vw,96px);font-weight:700;line-height:1;color:var(--teal)}
 .amount small{font-size:12px;color:var(--muted)}
 .amount b{font-family:var(--display);font-size:24px;white-space:nowrap}
-.pbox .aid{margin-top:14px;display:grid;gap:4px;justify-items:start}
-.pbox .aid b{background:var(--teal-soft);color:var(--teal-strong);border:1px solid var(--teal);border-radius:var(--r-sm);padding:4px 12px;font-size:14px}
-.pbox .aid small{font-size:11.5px;color:var(--muted)}
 .term{padding-left:40px;border-left:1px solid var(--line)}
 .term b{font-family:var(--display);font-size:24px;display:block}
 .term span{color:var(--muted);font-size:13px}
-.incl{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:20px 0;border-block:1px solid var(--line);margin:0;list-style:none}
-.incl li{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
-.incl svg{width:18px;height:18px;color:var(--teal);flex:none}
+.pnote{grid-column:1/-1;margin:0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .pbox .ctas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
 /* faq */
@@ -401,7 +408,6 @@ body:has(.modal[open]){overflow:hidden}
   .feat div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .pbox{grid-template-columns:1fr}
   .term{padding-left:0;border-left:0}
-  .incl{grid-template-columns:1fr 1fr}
   .flow{grid-template-columns:1fr}
   .flow .tag{width:96px}
   .steps{display:flex;flex-wrap:wrap}
@@ -422,7 +428,6 @@ body:has(.modal[open]){overflow:hidden}
   .logo-mark{height:26px}
   .logo b{font-size:13px}
   .top-cta .btn{padding:9px 14px}
-  .incl{grid-template-columns:1fr}
   .fields{grid-template-columns:1fr}
   .arch{padding:20px 16px}
   .lv{grid-template-columns:1fr;gap:10px}
@@ -504,7 +509,6 @@ body:has(.modal[open]){overflow:hidden}
 .ab-text{display:grid;gap:6px}
 .ab-text b{font-family:var(--display);font-size:clamp(19px,2.2vw,24px)}
 .ab-text>span{font-size:13.5px;color:var(--on-navy-muted)}
-.ab-text em{font-style:normal;font-weight:700;color:var(--dk-teal)}
 .ab-go{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:14px;font-weight:700}
 @media (max-width:860px){
   .aid-banner{flex-direction:column;align-items:flex-start}
@@ -554,13 +558,8 @@ body:has(.modal[open]){overflow:hidden}
 .sb-src a{display:inline-flex;align-items:center;gap:4px;color:var(--teal);text-underline-offset:3px}
 .sb-src svg{width:13px;height:13px}
 
-.pbox .custom{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
-.pbox .lvp{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;color:var(--ink);font-weight:700}
-.pbox .term .lvp>span{display:inline;font-size:13px;color:var(--ink);margin:0}
-.pbox .term .lvp b{display:inline;margin:0 1px;font-family:var(--num);font-size:16px;color:var(--teal)}
 
 /* LP → 助成金ページへの導線 */
-.aid-link{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--teal);text-underline-offset:3px}
 
 @media (max-width:860px){
   .sb-keys{grid-template-columns:1fr}
@@ -614,8 +613,8 @@ body:has(.modal[open]){overflow:hidden}
 .js-anim [data-rv=curtain].is-in img{scale:1}
 
 /* チェックマークと完了アイコンは、行が出たあとに弾むように出す */
-.js-anim .checks li svg,.js-anim .skills li svg,.js-anim .incl li svg{scale:0;rotate:-90deg;transition:scale .5s cubic-bezier(.3,1.8,.5,1) calc(var(--rd,0s) + .35s),rotate .5s ease calc(var(--rd,0s) + .35s)}
-.js-anim .checks li.is-in svg,.js-anim .skills li.is-in svg,.js-anim .incl li.is-in svg{scale:1;rotate:0deg}
+.js-anim .checks li svg,.js-anim .skills li svg{scale:0;rotate:-90deg;transition:scale .5s cubic-bezier(.3,1.8,.5,1) calc(var(--rd,0s) + .35s),rotate .5s ease calc(var(--rd,0s) + .35s)}
+.js-anim .checks li.is-in svg,.js-anim .skills li.is-in svg{scale:1;rotate:0deg}
 
 /* 強調の語に、マーカーを引くように下線を伸ばす */
 .js-anim .use .can em,.js-anim .problems .conclude em{background:linear-gradient(color-mix(in srgb,var(--teal) 22%,transparent),color-mix(in srgb,var(--teal) 22%,transparent)) 0 88%/0% 38% no-repeat;transition:background-size .9s cubic-bezier(.65,0,.25,1) calc(var(--rd,0s) + .5s)}

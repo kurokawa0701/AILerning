@@ -64,6 +64,7 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycby_fce2Ifn4CFkmFK7caq3Fv
     const a=e.target.closest('[data-cta]');
     if(!a)return;
     e.preventDefault();open(a.dataset.cta);
+    if(a.dataset.msg&&form.elements.message)form.elements.message.value=a.dataset.msg; // 料金・助成金のボタンは相談内容を入れておく
     // どこのボタンから開いたか（ヘッダー・ヒーロー・中間CTA・料金・最後のCTA）
     const where=a.closest('header,section,aside');
     track('cta_click',{cta_type:a.dataset.cta,cta_location:where?(where.id||where.classList[0]||where.tagName.toLowerCase()):'other'});
@@ -134,7 +135,7 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycby_fce2Ifn4CFkmFK7caq3Fv
     ['.skills','li','right',.08],
     ['.works-list','li','up',.12],
     ['.support table','tr','left',.1],
-    ['.incl','li','up',.08],
+    ['.day-list','li','left',.08],
     ['.faq','details','up',.06],
     ['.sb-keys','li','up',.12],
     ['.sb-check','li','left',.08]
