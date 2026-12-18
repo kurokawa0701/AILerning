@@ -235,7 +235,7 @@
   </div>
 </section>
 
-<section class="process tone-d">
+<section class="process tone-d" id="project">
   <div class="wrap">
     <div class="process-head">
       <div>
@@ -292,41 +292,58 @@
 <section class="works tone-l" id="works">
   <div class="wrap">
     <div class="works-head">
-      <h2>受講者が作ったアプリを、<br>実際に触ってみてください</h2>
-      <p>研修で受講者が作った成果物です（L1〜L3）。画像を押すと、それぞれのサイトが開きます。</p>
-      <p class="works-swipe" aria-hidden="true">横にスワイプすると、L2・L3の作品も見られます →</p>
+      <h2>2か月で、<br>ここまで作れるようになります</h2>
+      <p>受講者が研修で作ったアプリを、レベルの順に並べました（L1〜L3）。段を上がるごとに、作れるものの幅が広がります。各作品を押すと、実際のサイトが開きます。</p>
     </div>
-    <ul class="works-list">
-      <li class="wk1"><a href="https://frontend-953732218908.asia-northeast1.run.app/Loading.html" target="_blank" rel="noopener">
+    <ol class="works-steps">
+      <li class="wk1">
+        <p class="wk-step"><span>STEP 1</span>画面を作れる</p>
         <span class="wk-shot"><span class="wk-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/work-club.webp" width="960" height="600" alt="部活動紹介ページのトップ画面。ギターとエフェクターの写真に「Club activities」の見出し" loading="lazy"></span>
-        <span class="wk-body">
-          <span class="wk-lv"><b>L1</b>Web・プログラミング基礎</span>
-          <b class="wk-title">部活動紹介ページ</b>
-          <span class="wk-desc">HTML・CSS・JavaScriptで、<span class="nw">部活動の</span>一覧や診断ページを持つWebサイトを作りました。</span>
-          <span class="wk-by"><span>Y.T</span><span class="go">サイトを見る</span></span>
-        </span>
-      </a></li>
-      <li class="wk2"><a href="https://frontend-fortune-814569878901.asia-northeast1.run.app" target="_blank" rel="noopener">
+        <div class="wk-body">
+          <p class="wk-lv"><b>L1</b>Web・プログラミング基礎</p>
+          <h3 class="wk-title"><a href="https://frontend-953732218908.asia-northeast1.run.app/Loading.html" target="_blank" rel="noopener">部活動紹介ページ</a></h3>
+          <p class="wk-desc">HTML・CSS・JavaScriptで、<span class="nw">部活動の</span>一覧や診断ページを持つWebサイトを作りました。</p>
+          <ul class="wk-tech" aria-label="使った技術"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <p class="wk-biz"><span>実務でいえば</span>社内のお知らせページ、サービスの紹介サイト</p>
+          <p class="wk-by"><span>Y.T</span><span class="go">サイトを見る</span></p>
+        </div>
+      </li>
+      <li class="wk2">
+        <p class="wk-step"><span>STEP 2</span>生成AIを組み込める</p>
         <span class="wk-shot"><span class="wk-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/work-fortune.webp" width="960" height="600" alt="占いアプリのログイン画面。「ふんわり占いサイトへ」の見出しとログインフォーム" loading="lazy"></span>
-        <span class="wk-body">
-          <span class="wk-lv"><b>L2</b>生成AIアプリ開発</span>
-          <b class="wk-title">生成AI占いチャットアプリ</b>
-          <span class="wk-desc">入力した気分や悩みをもとに、<span class="nw">生成AIが</span>占い結果を返すアプリです。React・FastAPI・OpenAI APIで構築しました。</span>
-          <span class="wk-note">ログインには、画面に表示される入力例のID・パスワードをお使いください。</span>
-          <span class="wk-by"><span>A.S</span><span class="go">サイトを見る</span></span>
-        </span>
-      </a></li>
-      <li class="wk3"><a href="https://gaincert-frontend2-980742859927.asia-northeast1.run.app/signup" target="_blank" rel="noopener">
+        <div class="wk-body">
+          <p class="wk-lv"><b>L2</b>生成AIアプリ開発</p>
+          <h3 class="wk-title"><a href="https://frontend-fortune-814569878901.asia-northeast1.run.app" target="_blank" rel="noopener">生成AI占いチャットアプリ</a></h3>
+          <p class="wk-desc">入力した気分や悩みをもとに、<span class="nw">生成AIが</span>占い結果を返すアプリです。画面とサーバーを分けて作り、OpenAI APIとつなぎました。</p>
+          <ul class="wk-tech" aria-label="新しく使った技術"><li>React</li><li>FastAPI</li><li>OpenAI API</li></ul>
+          <p class="wk-biz"><span>実務でいえば</span>問い合わせに答えるAIチャット、文章の下書きを作るツール</p>
+          <p class="wk-note">ログインには、画面に表示される入力例のID・パスワードをお使いください。</p>
+          <p class="wk-by"><span>A.S</span><span class="go">サイトを見る</span></p>
+        </div>
+      </li>
+      <li class="wk3">
+        <p class="wk-step"><span>STEP 3</span>社内のデータで答えるAIを作れる</p>
         <span class="wk-shot"><span class="wk-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/work-gaincert.webp" width="960" height="600" alt="資格学習アプリ「gAIncert」の紹介画面。AIによる問題作成や学習の可視化などの機能説明" loading="lazy"></span>
-        <span class="wk-body">
-          <span class="wk-lv"><b>L3</b>RAG型AIシステム開発</span>
-          <b class="wk-title">資格学習支援AI「gAIncert」</b>
-          <span class="wk-desc">教材データを活用して質問に回答するRAG型のAIです。AIによる問題と解説の作成、間違えた問題の復習、学習記録のグラフ化まで行います。</span>
-          <span class="wk-note">メールアドレスとパスワードを登録すると使えます。</span>
-          <span class="wk-by"><span>H.Y</span><span class="go">サイトを見る</span></span>
-        </span>
-      </a></li>
-    </ul>
+        <div class="wk-body">
+          <p class="wk-lv"><b>L3</b>RAG型AIシステム開発</p>
+          <h3 class="wk-title"><a href="https://gaincert-frontend2-980742859927.asia-northeast1.run.app/signup" target="_blank" rel="noopener">資格学習支援AI「gAIncert」</a></h3>
+          <p class="wk-desc">教材データを活用して質問に回答するRAG型のAIです。AIによる問題と解説の作成、間違えた問題の復習、学習記録のグラフ化まで行います。</p>
+          <ul class="wk-tech" aria-label="新しく使った技術"><li>RAG（ベクトル検索）</li><li>データベース</li></ul>
+          <p class="wk-biz"><span>実務でいえば</span>社内規程やマニュアルを調べて答えるAI、社員教育のツール</p>
+          <p class="wk-note">メールアドレスとパスワードを登録すると使えます。</p>
+          <p class="wk-by"><span>H.Y</span><span class="go">サイトを見る</span></p>
+        </div>
+      </li>
+      <li class="wk4">
+        <p class="wk-step"><span>STEP 4</span>案件を想定して開発を進められる</p>
+        <div class="wk-body">
+          <p class="wk-lv"><b>L4</b>案件想定型・実践開発</p>
+          <h3 class="wk-title">要件定義からデプロイまで、受講者自身が進める</h3>
+          <p class="wk-desc">言語・環境の縛りはなく、案件市場の動向に合わせた課題に取り組みます。</p>
+          <a class="wk-up" href="#project">プロジェクト例を見る</a>
+        </div>
+      </li>
+    </ol>
     <div class="works-zenn">
       <div class="zenn-head">
         <h3>開発の過程も、自分の言葉で公開しています</h3>

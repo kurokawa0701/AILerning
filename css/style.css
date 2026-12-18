@@ -469,41 +469,59 @@ body:has(.modal[open]){overflow:hidden}
   .support-photo img{aspect-ratio:16/9}
 }
 
-/* ---- 受講者の作品（3枚の高さをそろえ、下端の行も一直線にする） ---- */
+/* ---- 受講者の作品：L1〜L4を階段に並べる（段ごとに柱が高くなり、下端はそろう） ---- */
 .works{--pat-at:100% 0%}
 .works .wrap{padding-block:88px}
 .works-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end}
 .works h2{font-size:clamp(22px,2.6vw,28px)}
 .works-head p{font-size:14px;color:var(--muted)}
-.works-head .works-swipe{display:none}
-.works-list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-.works-list a{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--r-sm);overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
-.wk1{--c:var(--l1)}.wk2{--c:var(--l2)}.wk3{--c:var(--l3)}
-.works-list a:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(12,43,75,.12)}
-.works-list a:hover .wk-title{color:var(--teal)}
-.works-list a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-.wk-shot{display:block;background:var(--bg);border-bottom:1px solid var(--line)}
-.wk-bar{display:flex;gap:5px;padding:8px 10px}
-.wk-bar i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.works-steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:16px;align-items:stretch;counter-reset:wk}
+.wk1{--c:var(--l1);--rise:156px}.wk2{--c:var(--l2);--rise:104px}.wk3{--c:var(--l3);--rise:52px}.wk4{--c:var(--l4);--rise:0px}
+.works-steps>li{position:relative;display:flex;flex-direction:column;margin-top:var(--rise);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--r-sm);transition:border-color .15s,box-shadow .15s}
+.works-steps>li:has(.wk-title a:hover){border-color:var(--c);box-shadow:0 18px 40px rgba(12,43,75,.12)}
+.works-steps>li:has(a:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+/* 柱の下に段の番号を大きく薄く置く（柱が高いほど下の余白が増えるので、そこを埋める） */
+.works-steps>li::after{content:counter(wk,decimal-leading-zero);counter-increment:wk;margin-top:auto;padding:8px 16px 10px;font-family:var(--num);font-weight:700;font-size:56px;line-height:1;color:var(--c);opacity:.14;text-align:right}
+.wk-step{padding:12px 16px 10px;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.45}
+.wk-step span{display:block;font-family:var(--num);font-size:12px;letter-spacing:.08em;color:var(--c)}
+.wk-shot{display:block;margin:0 12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.wk-bar{display:flex;gap:5px;padding:7px 9px}
+.wk-bar i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .wk-shot img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top}
-.wk-body{flex:1;display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px}
+.wk-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 4px}
 .wk-lv{display:flex;align-items:baseline;gap:8px;font-size:12px;font-weight:700;color:var(--muted)}
 .wk-lv b{font-family:var(--num);font-size:15px;color:var(--c)}
-.wk-title{font-family:var(--display);font-size:17px;line-height:1.45}
-.wk-desc{font-size:13.5px;color:var(--muted)}
-.wk-body>:nth-last-child(2){margin-bottom:12px}
+.wk-title{font-size:16px;font-weight:700;line-height:1.45}
+.wk-title a{text-decoration:none;color:inherit}
+.wk-title a::after{content:"";position:absolute;inset:0;z-index:1}  /* 柱のどこを押してもサイトが開くようにする */
+.wk-title a:hover{color:var(--teal)}
+.wk-title a:focus-visible{outline:none}
+.wk-desc{font-size:13px;color:var(--muted)}
+.wk-tech{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.wk-tech li{font-family:var(--num);font-size:12px;font-weight:600;line-height:1.5;padding:2px 9px;border:1px solid var(--line);border-radius:var(--r-sm)}
+.wk2 .wk-tech li::before,.wk3 .wk-tech li::before{content:"+ ";color:var(--teal)}  /* 前の段に足した技術 */
+.wk-biz{font-size:13px;line-height:1.65;padding:8px 10px;background:var(--teal-soft);border-radius:var(--r-sm)}
+.wk-biz span{display:block;font-size:11px;font-weight:700;color:var(--teal-strong)}
 .wk-note{font-size:12px;color:var(--muted)}
 .wk-note::before{content:"※ "}
-.wk-by{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.wk-by{display:flex;justify-content:space-between;gap:12px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 .wk-by .go{color:var(--teal);font-weight:700}
 .wk-by .go::after{content:" ↗";font-family:var(--num)}
+.wk-up{align-self:flex-start;margin-top:4px;font-size:13px;font-weight:700;color:var(--teal-strong);text-underline-offset:4px}
+.wk-up::after{content:" ↑";font-family:var(--num)}
+@media (max-width:1040px){
+  .works-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wk1,.wk3{--rise:56px}.wk2,.wk4{--rise:0px}
+}
 @media (max-width:860px){
   .works-head{grid-template-columns:1fr}
-  /* スマホ・タブレットでは作品カードを横スワイプで見せ、縦の長さを抑える */
-  .works-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 12px;scroll-padding-inline:16px}
-  .works-list li{flex:0 0 min(82%,340px);scroll-snap-align:start}
-  .works-head .works-swipe{display:block;font-size:12.5px;font-weight:700;color:var(--teal)}
-  .works-list a:hover{transform:none}
+  /* スマホ・タブレットは縦の階段：左の線に沿って STEP 1→4 と下へ進む */
+  .works-steps{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:32px;padding-left:22px;position:relative}
+  .works-steps::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:var(--line)}
+  .works-steps>li{--rise:0px}
+  .works-steps>li::before{content:"";position:absolute;left:-22px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+  .works-steps>li::after{display:none}
+  .wk-body{padding-bottom:16px}
   /* スマホ：従来の研修（左）と本研修（右）を縦の流れで並べて比べる。従来は「修了」で止まり、本研修は活用まで続く */
   .flows{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px;align-items:start;margin-top:28px}
   .flow{grid-template-columns:1fr;gap:12px;align-items:start}
@@ -691,9 +709,7 @@ header.top.is-scrolled{background:color-mix(in srgb,var(--navy) 90%,transparent)
 .tilt:hover{transition-duration:.12s,.3s,.15s}
 .tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--teal) 16%,transparent),transparent 60%);z-index:1}
 .tilt:hover::before{opacity:1}
-.works-list a.tilt{position:relative}
-.works-list a.tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);box-shadow:0 18px 40px rgba(12,43,75,.16)}
-.js-anim .works-list li[data-rv]:not(.is-in) a{pointer-events:none}
+.js-anim .works-steps>li[data-rv]:not(.is-in) a{pointer-events:none}
 
 /* 紺の帯：カーソルを追う淡い光 */
 .spot{position:relative;isolation:isolate}

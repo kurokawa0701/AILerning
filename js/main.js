@@ -136,7 +136,7 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycby_fce2Ifn4CFkmFK7caq3Fv
     ['.uses-list','.use','left',.12],
     ['.lv','li','left',.1],
     ['.skills','li','right',.08],
-    ['.works-list','li','up',.12],
+    ['.works-steps',':scope>li','up',.12],
     ['.support table','tr','left',.1],
     ['.day-list','li','left',.08],
     ['.faq','details','up',.06],
@@ -209,7 +209,7 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycby_fce2Ifn4CFkmFK7caq3Fv
 
   // マウス操作の端末だけ：カードの傾き、ボタンの吸い付き、紺の帯でカーソルを追う光
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  $$('.works-list a,.feat>div').forEach(el=>{
+  $$('.feat>div').forEach(el=>{
     el.classList.add('tilt');
     el.addEventListener('pointermove',e=>{
       const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
